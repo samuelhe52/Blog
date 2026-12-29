@@ -233,8 +233,8 @@ export async function renderPostOg(opts: { title: string; description?: string; 
   return toPng(tree, cjk);
 }
 
-const SITE_TAGLINE_ZH = '机器学习研究、Swift，还有偶尔掉进去的 debug 兔子洞。';
-const SITE_TAGLINE_EN = 'Machine learning research, Swift, and the occasional debugging rabbit hole.';
+const SITE_TAGLINE_ZH = '研究 LLM，折腾 Agent 和系统，偶尔写点 Swift。';
+const SITE_TAGLINE_EN = 'LLM research, agents and systems, with some Swift on the side.';
 
 export async function renderSiteOg(): Promise<Buffer> {
   const cjk = await wenkaiFor(SITE_TAGLINE_ZH);
