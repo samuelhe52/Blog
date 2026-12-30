@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import FolderView from './FolderView.astro';
+import { buildFolderStructure } from '../utils/folders';
+import { SITE } from '../site.config';
+import en from '../i18n/en.json';
+import zh from '../i18n/zh.json';
+
+interface Props {
+  lang: 'zh-CN' | 'en';
+}
+
+const { lang } = Astro.props;
+const title = (lang === 'zh-CN' ? zh : en).folders;
+const intro = lang === 'zh-CN' ? '按文件夹整理的课程笔记。' : 'Course notes, organized by folder.';
+const entries = await getCollection('posts', ({ data }) => !data.draft);
+const { folders } = buildFolderStructure(entries.filter(p => p.data.lang === lang));
+
+// Include folders available only in the other language, but prefer local counts.
+const other = buildFolderStructure(entries.filter(p => p.data.lang !== lang));
+const localPaths = new Set(folders.map(folder => folder.path));
+folders.push(...other.folders.filter(folder => !localPaths.has(folder.path)));
+folders.sort((a, b) => a.name.localeCompare(b.name));
+
+const alternates = {
+  'zh-CN': new URL('/folders/', SITE.domain).href,
+  en: new URL('/en/folders/', SITE.domain).href,
+};
+---
+
+<Layout lang={lang} title={`${title} · ${SITE.title}`} description={intro} alternates={alternates}>
+  <Header lang={lang} toZh="/folders/" toEn="/en/folders/" />
+  <main id="main-content" tabindex="-1" class="animate">
+    <h1>{title}</h1>
+    <p class="folders-intro">{intro}</p>
+    <FolderView structure={{ posts: [], folders }} lang={lang} />
+  </main>
+</Layout>
+
+<style>
+  h1 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .folders-intro {
+    margin: 0 0 2rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    transition: color 0.3s ease-in-out;
+  }
+</style>

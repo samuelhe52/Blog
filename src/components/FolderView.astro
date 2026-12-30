@@ -8,27 +8,22 @@ interface Props {
   structure: FolderStructure;
   lang: 'zh-CN' | 'en';
   currentPath?: string;
-  postLimit?: number;
 }
 
-const { structure, lang, currentPath = '', postLimit } = Astro.props;
+const { structure, lang, currentPath } = Astro.props;
 const baseUrl = lang === 'zh-CN' ? '' : '/en';
 const folderBaseUrl = `${baseUrl}/folders`;
-const allPostsHref = lang === 'zh-CN' ? '/zh/posts/' : '/en/posts/';
 const postCount = structure.posts.length;
-const truncated = postLimit !== undefined && postCount > postLimit;
 
 const t = {
   'zh-CN': {
     posts: '文章',
     folders: '文件夹',
-    allPosts: `全部 ${postCount} 篇 →`,
     notes: (n: number) => `${n} 篇笔记`,
   },
   'en': {
     posts: 'Posts',
     folders: 'Folders',
-    allPosts: `All ${postCount} →`,
     notes: (n: number) => `${n} ${n === 1 ? 'note' : 'notes'}`,
   }
 };
@@ -39,21 +34,16 @@ const text = t[lang];
 <div class="folder-view">
   {structure.posts.length > 0 && (
     <section class="posts-section">
-      <div class="section-head">
-        <h2 class="section-title">
-          <TitleWithCount id="section-post-count" title={text.posts} count={postCount} lang={lang} />
-        </h2>
-        {truncated && <a class="see-all" href={allPostsHref}>{text.allPosts}</a>}
-      </div>
-      <PostTimeline posts={truncated ? structure.posts.slice(0, postLimit) : structure.posts} lang={lang} />
+      <h2 class="section-title">
+        <TitleWithCount id="section-post-count" title={text.posts} count={postCount} lang={lang} />
+      </h2>
+      <PostTimeline posts={structure.posts} lang={lang} />
     </section>
   )}
 
-  <slot name="before-folders" />
-
   {structure.folders.length > 0 && (
     <section class="folders-section">
-      <h2 class="section-title">{text.folders}</h2>
+      <h2 class={currentPath ? 'section-title' : 'sr-only'}>{text.folders}</h2>
       <ul class="folder-list">
         {structure.folders.map((folder) => {
           const folderDesc = getLocalizedFolderDescription(folder.path, lang);
@@ -79,22 +69,10 @@ const text = t[lang];
     gap: 3rem;
   }
 
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
   .section-title {
     font-size: 1.3rem;
     margin: 0 0 0.25rem 0;
     color: var(--text);
-  }
-
-  .see-all {
-    font: 400 1rem/1 var(--font-hand);
-    white-space: nowrap;
   }
 
   .section-title :global(.post-count) {

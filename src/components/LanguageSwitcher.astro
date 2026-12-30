@@ -42,6 +42,7 @@ const options = [
     font-family: var(--font-family);
     line-height: 1.6;
     text-decoration: none;
+    white-space: nowrap;
     transition: color 0.2s ease-in-out, background 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
   }
   a.lang-btn:hover {
@@ -58,5 +59,9 @@ const options = [
     opacity: 0.4;
     cursor: not-allowed;
     text-decoration: line-through;
+  }
+  @media (max-width: 360px) {
+    .language-switcher { gap: 0; }
+    .lang-btn { padding-inline: 0.5rem; }
   }
 </style>

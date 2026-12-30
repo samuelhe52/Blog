@@ -1,5 +1,7 @@
 ---
 import { getLocalizedFolderName } from '../utils/folderMetadata';
+import en from '../i18n/en.json';
+import zh from '../i18n/zh.json';
 
 interface Props {
   currentPath: string;
@@ -23,7 +25,8 @@ const text = t[lang];
 
 const pathParts = currentPath ? currentPath.split('/') : [];
 const breadcrumbs: Array<{ name: string; path: string }> = [
-  { name: text.home, path: lang === 'zh-CN' ? '/zh/' : '/en/' }
+  { name: text.home, path: lang === 'zh-CN' ? '/zh/' : '/en/' },
+  { name: lang === 'zh-CN' ? zh.folders : en.folders, path: `${folderBaseUrl}/` }
 ];
 
 let accumulatedPath = '';
@@ -37,36 +40,25 @@ for (const part of pathParts) {
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  {breadcrumbs.length > 1 ? (
-    <ol>
-      {breadcrumbs.map((crumb, index) => (
-        <li>
-          {index < breadcrumbs.length - 1 ? (
-            <>
-              <a href={crumb.path}>{crumb.name}</a>
-              <span class="separator">/</span>
-            </>
-          ) : (
-            <span class="current">{crumb.name}</span>
-          )}
-        </li>
-      ))}
-    </ol>
-  ) : (
-    <div class="spacer"></div>
-  )}
+  <ol>
+    {breadcrumbs.map((crumb, index) => (
+      <li>
+        {index < breadcrumbs.length - 1 ? (
+          <>
+            <a href={crumb.path}>{crumb.name}</a>
+            <span class="separator">/</span>
+          </>
+        ) : (
+          <span class="current">{crumb.name}</span>
+        )}
+      </li>
+    ))}
+  </ol>
 </nav>
 
 <style>
   .breadcrumbs {
     margin-bottom: 1.5rem;
-  }
-  
-  .breadcrumbs .spacer {
-    /* Match vertical rhythm of breadcrumb list when only root */
-    padding: 0 0 0.75rem 0; /* align with new ol padding */
-    border-bottom: 1px solid var(--border);
-    transition: border-color 0.3s ease-in-out;
   }
   
   .breadcrumbs ol {

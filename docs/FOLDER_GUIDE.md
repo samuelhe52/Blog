@@ -48,7 +48,8 @@ src/content/posts/
 
 ### Hierarchical Navigation
 
-- **Homepage** (`/zh/` or `/en/`): Shows root posts + first-level folders
+- **Homepage** (`/zh/` or `/en/`): Shows all root posts and slide decks by year. Use the Folders link in the header to browse notes.
+- **Folders** (`/folders/` or `/en/folders/`): Shows first-level folders, including those available only in the other language.
 - **Folder page** (`/folders/tutorial/`): Shows posts in tutorial + subfolders
 - **Breadcrumbs**: Automatically generated for navigation
 
@@ -72,7 +73,7 @@ Features:
 
 Shows navigation path:
 
-- Home → Folder1 → Folder2 → Current
+- Home → Folders → Folder1 → Folder2 → Current
 - Links to all parent folders
 - Only shown when inside folders (not on homepage)
 

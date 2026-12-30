@@ -1,27 +1,26 @@
 ---
-import type { Deck, Lang } from '../data/slides';
+import { deckLabel, type Deck, type Lang } from '../data/slides';
 
 interface Props {
   deck: Deck;
   lang: Lang;
-  compact?: boolean;
 }
 
-const { deck, lang, compact = false } = Astro.props;
+const { deck, lang } = Astro.props;
 const other: Lang = lang === 'zh-CN' ? 'en' : 'zh-CN';
 // Fall back to the other language when this one has no version.
 const version = deck.versions[lang] ?? deck.versions[other]!;
 const isFallback = !deck.versions[lang];
 
 const t = {
-  'zh-CN': { paper: '论文解读', slides: `${deck.slideCount} 页`, cover: '首页预览' },
-  en: { paper: 'Paper walkthrough', slides: `${deck.slideCount} slides`, cover: 'First slide of' },
+  'zh-CN': { cover: '首页预览' },
+  en: { cover: 'First slide of' },
 }[lang];
 const langLabels: Record<Lang, string> = { 'zh-CN': '中文', en: 'English' };
 const versions = (['zh-CN', 'en'] as const).filter((code) => deck.versions[code]);
 ---
 
-<li class:list={['deck', { compact }]}>
+<li class="deck">
   <div class="deck-cover">
     <img
       src={version.cover}
@@ -33,7 +32,7 @@ const versions = (['zh-CN', 'en'] as const).filter((code) => deck.versions[code]
     />
   </div>
   <div class="deck-body">
-    <p class="deck-kind">{t[deck.kind]} · {t.slides}</p>
+    <p class="deck-kind">{deckLabel(deck, lang)}</p>
     <h2 class="deck-title">
       <a class="deck-link" href={version.href} lang={isFallback ? other : undefined}>{version.title}</a>
     </h2>
@@ -183,53 +182,6 @@ const versions = (['zh-CN', 'en'] as const).filter((code) => deck.versions[code]
     color: var(--text);
     background: var(--note);
     box-shadow: none;
-  }
-
-  /* Compact: a thumbnail beside the text, for the home page */
-  .deck.compact {
-    display: grid;
-    grid-template-columns: 10rem 1fr;
-  }
-
-  .compact .deck-cover {
-    align-self: start;
-    margin: 0.8rem 0 0.8rem 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    overflow: hidden;
-  }
-
-  .compact .deck-body {
-    padding: 0.7rem 1rem 0.75rem;
-  }
-
-  .compact .deck-kind {
-    margin-bottom: 0.15rem;
-    font-size: 0.85rem;
-  }
-
-  .compact .deck-title {
-    margin-bottom: 0.25rem;
-    font-size: 1.05rem;
-  }
-
-  .compact .deck-description {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    overflow: hidden;
-    margin-bottom: 0.4rem;
-    font-size: 0.85rem;
-  }
-
-  @media (max-width: 480px) {
-    .deck.compact {
-      grid-template-columns: 7rem 1fr;
-    }
-
-    .compact .deck-description {
-      display: none;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

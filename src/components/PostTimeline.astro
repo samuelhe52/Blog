@@ -1,38 +1,68 @@
 ---
 import type { PostItem } from '../utils/folders';
+import { deckLabel, type Deck, type Lang } from '../data/slides';
 
 interface Props {
   posts: PostItem[];
+  decks?: Deck[];
   lang: 'zh-CN' | 'en';
 }
 
-const { posts, lang } = Astro.props;
+const { posts, decks = [], lang } = Astro.props;
 const postsUrl = lang === 'zh-CN' ? '/zh/posts' : '/en/posts';
 const yearLabel = (y: number) => (lang === 'zh-CN' ? `${y} 年` : String(y));
 
-const postsByYear: { year: number; posts: PostItem[] }[] = [];
-for (const post of posts) {
-  const year = post.date.getFullYear();
-  const group = postsByYear.find(g => g.year === year);
-  if (group) group.posts.push(post);
-  else postsByYear.push({ year, posts: [post] });
+interface TimelineItem {
+  href: string;
+  title: string;
+  description?: string;
+  date: Date;
+  deck?: { label: string; cover: string };
+  contentLang?: Lang;
+}
+
+const otherLang: Lang = lang === 'zh-CN' ? 'en' : 'zh-CN';
+const items: TimelineItem[] = [
+  ...posts.map(({ slug, title, description, date }) => ({ href: `${postsUrl}/${slug}/`, title, description, date })),
+  ...decks.map((deck) => {
+    // Fall back to the other language when this one has no version.
+    const version = deck.versions[lang] ?? deck.versions[otherLang]!;
+    return {
+      href: version.href,
+      title: version.title,
+      description: version.description,
+      date: deck.date,
+      deck: { label: deckLabel(deck, lang), cover: version.cover },
+      contentLang: deck.versions[lang] ? undefined : otherLang,
+    };
+  }),
+].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+const itemsByYear: { year: number; items: TimelineItem[] }[] = [];
+for (const item of items) {
+  const year = item.date.getFullYear();
+  const group = itemsByYear.find(g => g.year === year);
+  if (group) group.items.push(item);
+  else itemsByYear.push({ year, items: [item] });
 }
 ---
 
-{postsByYear.map(({ year, posts }) => (
+{itemsByYear.map(({ year, items }) => (
   <div class="year-group">
     <p class="year-tag">{yearLabel(year)}</p>
     <ul class="post-list">
-      {posts.map((post) => (
+      {items.map((item) => (
         <li class="post-item">
-          <a href={`${postsUrl}/${post.slug}/`} class="post-link">
-            <time datetime={post.date.toISOString()}>
-              {post.date.toLocaleDateString(lang, { month: 'short', day: 'numeric' })}
+          <a href={item.href} class:list={['post-link', { 'deck-link': item.deck }]}>
+            <time datetime={item.date.toISOString()}>
+              {item.date.toLocaleDateString(lang, { month: 'short', day: 'numeric' })}
             </time>
             <div class="post-info">
-              <h3 class="post-title">{post.title}</h3>
-              {post.description && <p class="post-description">{post.description}</p>}
+              {item.deck && <p class="deck-label">{item.deck.label}</p>}
+              <h3 class="post-title" lang={item.contentLang}>{item.title}</h3>
+              {item.description && <p class="post-description" lang={item.contentLang}>{item.description}</p>}
             </div>
+            {item.deck && <img class="deck-cover" src={item.deck.cover} alt="" width="960" height="540" loading="lazy" decoding="async" />}
           </a>
         </li>
       ))}
@@ -101,6 +131,26 @@ for (const post of posts) {
     transition: color 0.3s ease-in-out;
   }
 
+  .deck-link {
+    grid-template-columns: 4.75rem 1fr 9rem;
+  }
+
+  .deck-label {
+    margin: 0;
+    font: 400 0.95rem/1.75 var(--font-hand);
+    color: var(--seal);
+    transition: color 0.3s ease-in-out;
+  }
+
+  .deck-cover {
+    width: 100%;
+    height: auto;
+    margin: 0.35rem 0 0;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: border-color 0.3s ease-in-out;
+  }
+
   time {
     font: 400 1rem/1.75 var(--font-hand);
     color: var(--text-muted);
@@ -119,6 +169,15 @@ for (const post of posts) {
     .post-link {
       grid-template-columns: 1fr;
       gap: 0.2rem;
+    }
+
+    .deck-link {
+      grid-template-columns: 1fr 6.5rem;
+      column-gap: 1rem;
+    }
+
+    .deck-link time {
+      grid-column: 1 / -1;
     }
   }
 </style>

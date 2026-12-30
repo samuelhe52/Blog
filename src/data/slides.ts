@@ -45,3 +45,6 @@ export const DECKS: Deck[] = [
 ];
 
 export const sortedDecks = () => [...DECKS].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+export const deckLabel = (deck: Deck, lang: Lang) =>
+  lang === 'zh-CN' ? `论文解读 · ${deck.slideCount} 页` : `Paper walkthrough · ${deck.slideCount} slides`;

@@ -57,11 +57,11 @@ Minimalist, performant bilingual (Chinese default, English secondary) static blo
 - Nginx configuration supports `Accept: text/markdown` on canonical localized article URLs, with `Vary: Accept` and UTF-8 Markdown MIME types. Explicit nonzero Markdown acceptance opts in; wildcard-only requests retain HTML and `q=0` excludes Markdown. Nginx changes require separate server application (see docs/markdown.md); Astro preview serves the explicit `index.md` files but does not negotiate.
 - MDX, KaTeX math, Shiki code highlighting (light/dark).
 - Per-post dynamic OG images.
-- Home pages show the latest 6 posts with an "All N →" link to the year-grouped archive at /zh/posts/ and /en/posts/ (PostTimeline component, shared by both).
+- Home pages show one continuous timeline of all standalone posts and slide decks, grouped by year (PostTimeline); decks carry a label and cover thumbnail. The site header links to Slides and Folders on every page. The archives at /zh/posts/ and /en/posts/ list posts only. Folder notes stay out of the timeline, under /folders/ (zh) and /en/folders/ (en).
 - Reading time, table of contents with reading progress, older/newer post navigation, back-to-top, code copy.
 - Light/dark theme via CSS variables; bilingual 404 page.
 - GitHub Actions build and rsync deploy.
-- Slides section: decks are static HTML under public/slides/<deck>/{en,zh}/ with a cover image of the first slide; src/data/slides.ts lists them; /zh/slides/ and /en/slides/ show cards; /slides/ redirects by browser language (LanguageRedirect component, shared with the root page); the home pages show the latest decks as compact cards between Posts and Folders (SlidesSection in the FolderView before-folders slot); deck figures are WebP.
+- Slides section: decks are static HTML under public/slides/<deck>/{en,zh}/ with a cover image of the first slide; src/data/slides.ts lists them; /zh/slides/ and /en/slides/ show cards; /slides/ redirects by browser language (LanguageRedirect component, shared with the root page); deck figures are WebP.
 
 ## Deferred
 

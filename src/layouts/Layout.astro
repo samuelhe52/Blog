@@ -82,7 +82,8 @@ const strings = lang === 'zh-CN' ? zh : en;
     <style is:global>
       :root {
         color-scheme: light dark;
-        --header-offset: 5rem; /* sync with restored header height */
+        --header-height: 3.25rem;
+        --header-offset: calc(var(--header-height) + 0.625rem);
       }
       
       :root,
