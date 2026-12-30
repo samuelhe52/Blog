@@ -29,7 +29,7 @@ const alternates = {
 
 <Layout lang={lang} title={`${t.title} · ${SITE.title}`} description={t.intro} alternates={alternates}>
   <Header lang={lang} toZh="/zh/slides/" toEn="/en/slides/" />
-  <main id="main-content" tabindex="-1" class="animate">
+  <main id="main-content" tabindex="-1">
     <h1>{t.title}</h1>
     <p class="slides-intro">{t.intro}</p>
     <SlideGrid decks={sortedDecks()} lang={lang} />

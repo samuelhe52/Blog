@@ -28,7 +28,7 @@ const alternates = {
 
 <Layout lang={lang} title={`${strings.posts} · ${SITE.title}`} description={description} alternates={alternates}>
   <Header lang={lang} toZh="/zh/posts/" toEn="/en/posts/" />
-  <main id="main-content" tabindex="-1" class="animate">
+  <main id="main-content" tabindex="-1">
     <h1>{strings.posts}</h1>
     <p class="posts-count">{countText}</p>
     <PostTimeline posts={posts} lang={lang} />

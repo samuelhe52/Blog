@@ -24,7 +24,7 @@ const alternates = {
 
 <Layout lang={lang} description={description} alternates={alternates}>
   <Header lang={lang} toZh="/zh/" toEn="/en/" />
-  <main id="main-content" tabindex="-1" class="animate">
+  <main id="main-content" tabindex="-1">
     <h1 class="sr-only">{SITE.title}</h1>
     <HomeIntro lang={lang} />
     <PostTimeline posts={posts} decks={sortedDecks()} lang={lang} />

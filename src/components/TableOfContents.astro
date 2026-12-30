@@ -17,7 +17,7 @@ const labels = lang === 'zh-CN'
     };
 ---
 
-<aside class="toc toc-desktop animate" aria-label={labels.title}>
+<aside class="toc toc-desktop" aria-label={labels.title}>
   <nav class="toc-nav">
     <h2 class="toc-title">{labels.title}</h2>
     <ul class="toc-list" id="toc-list"></ul>
@@ -70,11 +70,6 @@ const labels = lang === 'zh-CN'
     transition: opacity 0.3s ease-in-out, color 0.3s ease-in-out, background-color 0.3s ease-in-out, border-color 0.3s ease-in-out;
   }
 
-  .toc-desktop.animate {
-    opacity: 0;
-    animation: tocFadeSlide 0.35s ease-out forwards;
-  }
-
   .toc-desktop:hover {
     opacity: 1;
   }
@@ -101,12 +96,6 @@ const labels = lang === 'zh-CN'
 
   .toc-item {
     margin: 0;
-  }
-
-  .toc-desktop .toc-item {
-    opacity: 0;
-    animation: tocItemFade 0.3s ease-out forwards;
-    animation-delay: var(--toc-delay);
   }
 
   .toc-h2 .toc-link {
@@ -381,18 +370,8 @@ const labels = lang === 'zh-CN'
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .toc-desktop.animate,
-    .toc-item,
     .toc-dialog {
       animation: none !important;
-    }
-
-    .toc-desktop.animate {
-      opacity: 0.6;
-    }
-
-    .toc-desktop .toc-item {
-      opacity: 1;
     }
 
     .toc-dialog,
@@ -426,16 +405,6 @@ const labels = lang === 'zh-CN'
 
   .toc-dialog-nav::-webkit-scrollbar-thumb:hover {
     background: var(--text-muted);
-  }
-
-  @keyframes tocItemFade {
-    from { opacity: 0; transform: translateX(6px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  @keyframes tocFadeSlide {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 0.6; transform: translateY(0); }
   }
 
   @keyframes tocDrawerIn {

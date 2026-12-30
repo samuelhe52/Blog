@@ -27,7 +27,7 @@ const crossLang = entry && lang !== currentLang ? lang : null;
 )}
 
 {variant === 'card' && (
-  <a href={href} class={`post-card animate ${crossLang ? 'cross-lang' : ''}`} aria-label={title}>
+  <a href={href} class={`post-card ${crossLang ? 'cross-lang' : ''}`} aria-label={title}>
     <div class="post-card-title">{title}</div>
     {crossLang && <div class="post-card-note">{crossLang === 'en' ? 'English version only' : '仅有中文版本'}</div>}
   </a>

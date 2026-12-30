@@ -59,7 +59,6 @@ const strings = lang === 'zh-CN' ? zh : en;
       })();
     </script>
     
-    <script is:inline src="/scripts/main.js" defer></script>
     <script is:inline src="/scripts/code-copy.js" defer></script>
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
@@ -544,21 +543,7 @@ const strings = lang === 'zh-CN' ? zh : en;
         height: auto;
         margin: 1.5rem auto;
       }
-      
-      
-      /* Content remains visible if the optional entrance animation cannot run. */
-      .animate {
-        opacity: 1;
-        transform: translateY(0);
-      }
 
-      @media (prefers-reduced-motion: reduce) {
-        .animate {
-          opacity: 1;
-          transform: none;
-          transition: none;
-        }
-      }
       /* Universal top spacing below fixed header */
       header + * { margin-top: 1rem; }
     </style>

@@ -111,7 +111,7 @@ function generateTOC() {
     }
   };
 
-  const createItem = (heading, index, isDialog) => {
+  const createItem = (heading, isDialog) => {
     const level = heading.tagName.toLowerCase();
     const text = heading.textContent || '';
     const id = heading.id || text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w\-]/g, '');
@@ -145,13 +145,12 @@ function generateTOC() {
     });
 
     item.appendChild(link);
-    item.style.setProperty('--toc-delay', `${index * (isDialog ? 18 : 40)}ms`);
     return item;
   };
 
-  headings.forEach((heading, index) => {
-    desktopList.appendChild(createItem(heading, index, false));
-    dialogList.appendChild(createItem(heading, index, true));
+  headings.forEach((heading) => {
+    desktopList.appendChild(createItem(heading, false));
+    dialogList.appendChild(createItem(heading, true));
   });
 
   if (!toggle.dataset.tocReady) {

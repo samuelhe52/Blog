@@ -10,8 +10,7 @@ An unknown country or a failed country lookup skips analytics.
 
 The blog's build also adds the loader to standalone lab pages, slides and
 redirects. The public source HTML remains unchanged. Content is visible without
-JavaScript; `main.js` provides the optional entrance animation independently of
-`DOMContentLoaded`.
+JavaScript.
 
 ## Cutover
 
